@@ -23,24 +23,6 @@ class iterable_storage(Storage):
     def write(self): pass
 
     def field_type(self, value):
-        if isinstance(value, str):
-            return 'string'
-        elif isinstance(value, int):
-            return 'integer'
-        elif isinstance(value, (float, decimal.Decimal)):
-            return 'number'
-        elif isinstance(value, bool):
-            return 'boolean'
-        elif isinstance(value, list):
-            return 'array'
-        elif isinstance(value, dict):
-            return 'object'
-        elif isinstance(value, datetime.datetime):
-            return 'datetime'
-        elif isinstance(value, datetime.date):
-            return 'date'
-        elif value is None:
-            return 'any'
         assert 'Unknown Python type: %r' % value
 
     def describe(self, _, descriptor=None):
