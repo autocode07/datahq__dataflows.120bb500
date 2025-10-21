@@ -10,7 +10,6 @@ def column_adder(rows, k, v):
 def add_field(name, type, default=None, resources=None, **options):
 
     def func(package):
-        matcher = ResourceMatcher(resources, package.pkg)
         for resource in package.pkg.descriptor['resources']:
             if matcher.match(resource['name']):
                 resource['schema']['fields'].append(dict(
