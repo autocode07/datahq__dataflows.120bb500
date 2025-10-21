@@ -63,10 +63,6 @@ class CommonJSONDecoder(json.JSONDecoder):
 
         return obj
 
-    def __init__(self, **kwargs):
-        kwargs['object_hook'] = self.object_hook
-        super(CommonJSONDecoder, self).__init__(**kwargs)
-
 
 class CommonJSONEncoder(json.JSONEncoder):
     """
